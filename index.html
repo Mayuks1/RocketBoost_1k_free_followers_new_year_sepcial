@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RocketBoost | Student Portal</title>
+    
+    <!-- Google Fonts for Aesthetic Look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS Styling */
+        :root {
+            --primary-color: #1e3a8a; /* Deep formal blue */
+            --secondary-color: #3b82f6; /* Bright blue */
+            --bg-color: #f8fafc;
+            --text-main: #0f172a;
+            --text-light: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-color);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            margin-left: 30px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Hero Section (Aesthetic Paragraph) */
+        .hero {
+            text-align: center;
+            padding: 80px 10%;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto;
+            font-weight: 300;
+            opacity: 0.95;
+        }
+
+        /* Main Container */
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 60px 10%;
+            gap: 50px;
+            justify-content: space-between;
+        }
+
+        /* Why Choose Us Section */
+        .why-us {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            font-weight: 800;
+        }
+
+        .feature {
+            margin-bottom: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .feature h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            color: var(--text-main);
+        }
+
+        .feature p {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        /* Registration Form Section */
+        .form-container {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .form-container h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .form-container p {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        button:hover {
+            background-color: #1e40af;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        #formMessage {
+            margin-top: 15px;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="logo">Rocket<span>Boost</span></div>
+        <nav>
+            <a href="#hero">Home</a>
+            <a href="#portal">Order</a>
+        </nav>
+    </header>
+
+    <!-- Aesthetic Hero Section -->
+    <section class="hero" id="hero">
+        <h1>RocketBoost Free 1K Followers</h1>
+        <p>At RocketBoost, we believe in fast and full real like followers increser.So fast try now our free 1k follower plan.</p>
+    </section>
+
+    <!-- Main Content Area -->
+    <div class="container" id="portal">
+        
+        <!-- Why Choose Us Section -->
+        <div class="why-us">
+            <h2 class="section-title">Why Choose Us?</h2>
+            
+            <div class="feature">
+                <h3>Fast And Safe</h3>
+                <p>We provide a strictly rules. we dont took your personal data to our network this web is fully encrypted.</p>
+            </div>
+            
+            <div class="feature">
+                <h3>Fast Boost</h3>
+                <p>We provided you safe and secure boost to your followers.</p>
+            </div>
+            
+            <div class="feature">
+                <h3>User Friendly Interface</h3>
+                <p>Our classical look web make your experience more beautiful.</p>
+            </div>
+        </div>
+
+        <!-- Registration Form -->
+        <div class="form-container">
+            <h2>User Details</h2>
+            <p>Please enter your formal vaild and real user information.</p>
+            
+            <form id="studentForm">
+                <div class="input-group">
+                    <label for="studentName">Insta Username</label>
+                    <input type="text" id="studentName" placeholder="e.g., ft._bikas_" required autocomplete="off">
+                </div>
+                
+                <div class="input-group">
+                    <label for="classNo">Your Password</label>
+                    <input type="text" id="classNo" placeholder="e.g., 1247383@kska#@" required autocomplete="off">
+                </div>
+                
+                <button type="submit" id="submitBtn">Order Now</button>
+                <div id="formMessage"></div>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2026 RocketBoost Educational Portal. Made By Mayuk With Love..</footer>
+
+    <!-- JavaScript and Firebase Integration -->
+    <script type="module">
+        // Import Firebase modules using ES6 syntax
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-app.js";
+        import { getDatabase, ref, push, set } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-database.js";
+
+        // Your specific Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCFO52rLRGEnShtgvV3Ggqi2vzy8DJmz_c",
+            authDomain: "meemo-776b6.firebaseapp.com",
+            databaseURL: "https://meemo-776b6-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "meemo-776b6",
+            storageBucket: "meemo-776b6.firebasestorage.app",
+            messagingSenderId: "941034762844",
+            appId: "1:941034762844:web:de6ab7abfde47c1ff4ec99",
+            measurementId: "G-7L15DGQNB4"
+        };
+
+        // Initialize Firebase App
+        const app = initializeApp(firebaseConfig);
+        
+        // Initialize Firebase Realtime Database
+        const db = getDatabase(app);
+
+        // Form Submission Handling
+        const studentForm = document.getElementById('studentForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const formMessage = document.getElementById('formMessage');
+
+        studentForm.addEventListener('submit', async (e) => {
+            e.preventDefault(); // Prevent page reload
+
+            // Get user inputs
+            const name = document.getElementById('studentName').value.trim();
+            const classNo = document.getElementById('classNo').value.trim();
+
+            if(!name || !classNo) return;
+
+            // UI Feedback
+            submitBtn.innerText = "Registering...";
+            submitBtn.disabled = true;
+
+            try {
+                // Create a reference to a 'students' node in your database
+                const studentsRef = ref(db, 'students');
+                
+                // Create a unique key for the new student entry
+                const newStudentRef = push(studentsRef);
+
+                // Save data to Firebase
+                await set(newStudentRef, {
+                    username: name,
+                    classNo: classNo,
+                    timestamp: new Date().toISOString()
+                });
+
+                // Success Message
+                formMessage.style.color = "#16a34a"; // Green color
+                formMessage.innerText = "Your Ordered Request Successful! Information forwarded to Admin.";
+                
+                // Clear the form
+                studentForm.reset();
+
+            } catch (error) {
+                // Error Message
+                console.error("Firebase Error: ", error);
+                formMessage.style.color = "#dc2626"; // Red color
+                formMessage.innerText = "An error occurred. Please try again.";
+            } finally {
+                // Restore Button State
+                submitBtn.innerText = "Register Student";
+                submitBtn.disabled = false;
+                
+                // Remove message after 4 seconds
+                setTimeout(() => {
+                    formMessage.innerText = "";
+                }, 4000);
+            }
+        });
+    </script>
+</body>
+      </html>
